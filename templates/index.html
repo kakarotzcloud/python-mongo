@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Save Form</title>
+</head>
+<body>
+    <h2>Add User</h2>
+    <form method="POST">
+        First Name: <input type="text" name="first_name" required><br>
+        Last Name: <input type="text" name="last_name" required><br>
+        Email: <input type="email" name="email" required><br>
+        <button type="submit">Save</button>
+    </form>
+
+    <h2>Saved Users</h2>
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>First</th><th>Last</th><th>Email</th>
+        </tr>
+
+        {% for u in users %}
+        <tr>
+            <td>{{u.first_name}}</td>
+            <td>{{u.last_name}}</td>
+            <td>{{u.email}}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>
